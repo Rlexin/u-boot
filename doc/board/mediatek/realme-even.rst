@@ -74,14 +74,19 @@ Verified by building:
 * U-Boot and its DTB.
 * The Linux board DTB.
 
-Not yet wired to mainline drivers (the stock DTBO only names vendor drivers):
+Names confirmed on RMX3195 hardware (Android reports 720x1600, the vendor
+touch driver binding is ``ilitek,ili9882n``):
 
-* Display: HX83112B panel, 720x1600.
-* Touch: Goodix GT9886 on i2c0 0x5d, or ILI9881H/ILI9882N/HX83102D/NT36525B/
-  FT8006S on SPI2 depending on the panel batch.
-* Light sensor STK33502 on i2c0 0x46, NFC PN557, fingerprint.
-* Primary charger BQ2589x on i2c5 0x6a.  The RT9471 on i2c7 0x53 is
-  described and works the same way as on the Realme C3 port.
+* Display: HX83112B, 720x1600@60.
+* Touch: Ilitek ILI9882N on SPI2 CS0.  No mainline SPI driver.
+* Light/proximity: Sensortek STK33502 on i2c0 0x46, IRQ GPIO10.
+* Accelerometer SC7A20 and magnetometer AK09915 are behind the MediaTek
+  sensor hub (SCP), not on a directly usable bus.
+* NFC PN557 on i2c3; fingerprint on SPI5.
+* The bound charger is the RT9471 on i2c7 0x53, as described by the kernel
+  DTS.  BQ2589x on i2c5 0x6a and SY6974 on i2c7 0x6b are present but idle.
+* The vendor gauge reports a 5006 mAh design capacity, although the product
+  is sold as 6000 mAh.
 
 Because no panel driver is enabled, ``stdout`` is serial only; there is no
 U-Boot console on the phone display yet.
